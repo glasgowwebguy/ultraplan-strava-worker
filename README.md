@@ -6,10 +6,14 @@ UltraPlan [Android](https://github.com/glasgowwebguy/UltraPlanAndroid) and
 ships inside an app. Athlete data calls go straight from the app to Strava;
 only the calls that need the secret go through here.
 
-> **Status: consider intervals.icu instead.** Strava limits how many athletes
-> can connect to a new API application until it approves an increase, and it
-> turns down many developers' requests for more capacity without giving a
-> reason. Unless your app already has that approval, we recommend adapting this
+> **Status: we recommend intervals.icu instead.** Strava has repeatedly made
+> life hard for developers and partners. It caps new API apps at a handful of
+> athletes and refuses many developers' requests for more without giving a
+> reason. It locked down third-party apps in its
+> [November 2024 API agreement](https://dcrainmaker.com/2024/11/stravas-changes-to-kill-off-apps.html). It even
+> [sued Garmin](https://www.bikeradar.com/news/strava-drops-lawsuit-against-garmin-21-days-after-filing-it), dropped the case 21 days later and
+> [now credits Garmin on activities recorded with its watches](https://www.cyclingweekly.com/news/strava-adds-garmin-attribution-to-activities-after-dropping-legal-action).
+> Unless your app already has Strava's approval, we recommend adapting this
 > Worker to the [intervals.icu](https://forum.intervals.icu/t/api-access-to-intervals-icu/609) API instead. The design carries over
 > directly: the Worker keeps the OAuth client secret and exchanges and
 > refreshes tokens, so the app never holds it. Note that activities that reach
