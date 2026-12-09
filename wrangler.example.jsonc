@@ -1,0 +1,82 @@
+/**
+ * Example Wrangler config. Copy to wrangler.jsonc (gitignored) and fill in:
+ *   cp wrangler.example.jsonc wrangler.jsonc
+ * Then set the secret: npx wrangler secret put STRAVA_CLIENT_SECRET
+ *
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ultraplan-strava-worker",
+	"main": "src/index.js",
+	"compatibility_date": "2026-07-27",
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	/**
+	 * Serve on a dedicated subdomain (optional). This host is the
+	 * Authorization Callback Domain registered on the Strava app.
+	 */
+	// TODO: your own domain, or remove to use *.workers.dev. It must match the
+	// Authorization Callback Domain of your Strava API application.
+	// "routes": [
+	// 	{ "pattern": "strava.your-domain.example", "custom_domain": true }
+	// ],
+	/**
+	 * STRAVA_CLIENT_ID is not secret (it appears in the public authorize URL).
+	 * STRAVA_CLIENT_SECRET is set separately via `wrangler secret put` and must
+	 * never live in this file or in source.
+	 */
+	"vars": {
+		"STRAVA_CLIENT_ID": "YOUR_STRAVA_CLIENT_ID"
+	},
+	/**
+	 * Per-IP rate limit on the POST endpoints (token exchange / refresh /
+	 * deauthorize). Each of those triggers an upstream Strava call, and Strava's
+	 * quota is per-app — this stops one client from burning it for everyone.
+	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+	 */
+	"unsafe": {
+		"bindings": [
+			{
+				"name": "TOKEN_RATE_LIMITER",
+				"type": "ratelimit",
+				"namespace_id": "1001",
+				"simple": { "limit": 20, "period": 60 }
+			}
+		]
+	}
+	/**
+	 * Smart Placement
+	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
+	 */
+	// "placement": {  "mode": "smart" }
+	/**
+	 * Bindings
+	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
+	 * databases, object storage, AI inference, real-time communication and more.
+	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
+	 */
+	/**
+	 * Environment Variables
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+	 * Note: Use secrets to store sensitive data.
+	 * https://developers.cloudflare.com/workers/configuration/secrets/
+	 */
+	// "vars": {  "MY_VARIABLE": "production_value" }
+	/**
+	 * Static Assets
+	 * https://developers.cloudflare.com/workers/static-assets/binding/
+	 */
+	// "assets": {  "directory": "./public/",  "binding": "ASSETS" }
+	/**
+	 * Service Bindings (communicate between multiple Workers)
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
+	 */
+	// "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+}
