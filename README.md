@@ -13,7 +13,7 @@ only the calls that need the secret go through here.
 > [November 2024 API agreement](https://dcrainmaker.com/2024/11/stravas-changes-to-kill-off-apps.html). It even
 > [sued Garmin](https://www.bikeradar.com/news/strava-drops-lawsuit-against-garmin-21-days-after-filing-it), dropped the case 21 days later and
 > [now credits Garmin on activities recorded with its watches](https://www.cyclingweekly.com/news/strava-adds-garmin-attribution-to-activities-after-dropping-legal-action).
-> Unless your app already has Strava's approval, we recommend adapting this
+> Unless your app already has Strava's approval, it's suggested you adapt this
 > Worker to the [intervals.icu](https://forum.intervals.icu/t/api-access-to-intervals-icu/609) API instead. The design carries over
 > directly: the Worker keeps the OAuth client secret and exchanges and
 > refreshes tokens, so the app never holds it. Note that activities that reach
