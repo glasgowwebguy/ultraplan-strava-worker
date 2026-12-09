@@ -6,6 +6,18 @@ UltraPlan [Android](https://github.com/glasgowwebguy/UltraPlanAndroid) and
 ships inside an app. Athlete data calls go straight from the app to Strava;
 only the calls that need the secret go through here.
 
+> **Status: consider intervals.icu instead.** Strava limits how many athletes
+> can connect to a new API application until it approves an increase, and it
+> turns down many developers' requests for more capacity without giving a
+> reason. Unless your app already has that approval, we recommend adapting this
+> Worker to the [intervals.icu](https://forum.intervals.icu/t/api-access-to-intervals-icu/609) API instead. The design carries over
+> directly: the Worker keeps the OAuth client secret and exchanges and
+> refreshes tokens, so the app never holds it. Note that activities that reach
+> intervals.icu only through Strava
+> [can't be read through its API](https://forum.intervals.icu/t/solved-data-misssing-through-api-strava-restrictions/108827), so runners should
+> connect their watch to intervals.icu directly. See the
+> [intervals.icu API terms](https://www.intervals.icu/api-terms/).
+
 ## Endpoints
 
 | Method and path | Purpose |
