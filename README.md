@@ -6,7 +6,7 @@ UltraPlan [Android](https://github.com/glasgowwebguy/UltraPlanAndroid) and
 ships inside an app. Athlete data calls go straight from the app to Strava;
 only the calls that need the secret go through here.
 
-> **Status: we recommend intervals.icu instead.** Strava has repeatedly made
+> **Status: intervals.icu is recommended instead.** Strava has repeatedly made
 > life hard for developers and partners. It caps new API apps at a handful of
 > athletes and refuses many developers' requests for more without giving a
 > reason. It locked down third-party apps in its
